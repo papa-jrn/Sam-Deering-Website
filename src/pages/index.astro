@@ -1,0 +1,444 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import headshot from '../assets/headshot.jpg';
+import navy from '../assets/navy.jpg';
+import parade from '../assets/parade.jpg';
+import boothGroup from '../assets/booth-group.jpg';
+import boothTable from '../assets/booth-table.jpg';
+
+const ACTBLUE = 'https://secure.actblue.com/donate/samuel-deering-1';
+const FACEBOOK = 'https://www.facebook.com/profile.php?id=61590928341754';
+const BALLOTPEDIA =
+  'https://ballotpedia.org/New_Hampshire_House_of_Representatives_District_Sullivan_8';
+const EMAIL = 'sedeer4@gmail.com';
+const PHONE = '859-760-3151';
+
+const issues = [
+  {
+    title: 'Lowering Property Taxes',
+    blurb: 'Relief for homeowners, renters, and small businesses squeezed by rising costs.',
+  },
+  {
+    title: 'Affordable Housing',
+    blurb: 'Housing that working families, young people, and retirees can actually afford.',
+  },
+  {
+    title: 'Quality Public Schools',
+    blurb: 'Fully funded public education for every child in every town.',
+  },
+  {
+    title: 'Fair Wages',
+    blurb: 'Empowering workers so a job in New Hampshire pays enough to live in New Hampshire.',
+  },
+  {
+    title: 'Lower Energy Costs',
+    blurb: 'Bringing down electric and heating bills for Granite State families.',
+  },
+  {
+    title: 'Veteran Care',
+    blurb: 'Standing up for the veterans who stood up for us — as only a fellow veteran can.',
+  },
+  {
+    title: 'Healthy Farms',
+    blurb: 'Resilient local farms that feed our communities and keep our land working.',
+  },
+  {
+    title: 'Healthy Environment',
+    blurb: 'Clean air, clean water, and open spaces that everyone can enjoy.',
+  },
+];
+
+const towns = [
+  'Acworth',
+  'Claremont (Wards 1–3)',
+  'Croydon',
+  'Goshen',
+  'Langdon',
+  'Lempster',
+  'Springfield',
+  'Sunapee',
+  'Washington',
+];
+---
+
+<Layout
+  title="Sam Deering for State Representative | Sullivan County District 8"
+  description="Sam Deering is a Navy veteran, potter, and small business owner from Washington, NH, running for State Representative in Sullivan County District 8 alongside Hope Damon."
+>
+  <!-- ===== Nav ===== -->
+  <header
+    x-data="{ open: false }"
+    class="sticky top-0 z-50 bg-navy text-white shadow-lg"
+  >
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="text-gold-bright" aria-hidden="true">&#9733;</span>
+        <span class="font-display text-xl font-semibold uppercase tracking-wide"
+          >Sam Deering</span
+        >
+        <span class="hidden font-serif text-sm italic text-sky sm:inline"
+          >for State Representative</span
+        >
+      </a>
+
+      <div class="hidden items-center gap-6 md:flex">
+        <a href="#about" class="font-display uppercase tracking-wide text-sm hover:text-sky">About</a>
+        <a href="#issues" class="font-display uppercase tracking-wide text-sm hover:text-sky">Issues</a>
+        <a href="#district" class="font-display uppercase tracking-wide text-sm hover:text-sky">Our District</a>
+        <a href="#contact" class="font-display uppercase tracking-wide text-sm hover:text-sky">Contact</a>
+        <a
+          href={ACTBLUE}
+          target="_blank"
+          rel="noopener"
+          class="rounded bg-gold-bright px-4 py-2 font-display text-sm font-semibold uppercase tracking-wider text-navy-dark transition hover:bg-gold-pale"
+          >Donate</a
+        >
+      </div>
+
+      <button
+        class="md:hidden"
+        @click="open = !open"
+        :aria-expanded="open"
+        aria-label="Toggle menu"
+      >
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path x-show="!open" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path x-show="open" x-cloak stroke-linecap="round" d="M6 6l12 12M6 18L18 6"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <div x-show="open" x-cloak @click="open = false" class="border-t border-navy-light md:hidden">
+      <div class="flex flex-col gap-1 px-4 py-3">
+        <a href="#about" class="py-2 font-display uppercase tracking-wide">About</a>
+        <a href="#issues" class="py-2 font-display uppercase tracking-wide">Issues</a>
+        <a href="#district" class="py-2 font-display uppercase tracking-wide">Our District</a>
+        <a href="#contact" class="py-2 font-display uppercase tracking-wide">Contact</a>
+        <a
+          href={ACTBLUE}
+          target="_blank"
+          rel="noopener"
+          class="mt-2 rounded bg-gold-bright px-4 py-2 text-center font-display font-semibold uppercase tracking-wider text-navy-dark"
+          >Donate on ActBlue</a
+        >
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== Hero (yard-sign style) ===== -->
+    <section class="bg-navy text-white">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-5 md:py-20">
+        <div class="text-center md:col-span-3">
+          <div class="mb-4 flex justify-center gap-6 text-3xl text-gold-bright" aria-hidden="true">
+            <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+          </div>
+
+          <div class="-mx-4 bg-gold py-3 md:mx-0 md:rounded">
+            <h1
+              class="font-display text-5xl font-bold uppercase leading-none tracking-tight text-white sm:text-6xl lg:text-7xl"
+            >
+              Sam Deering
+            </h1>
+          </div>
+
+          <p class="mt-6 font-display text-2xl font-medium uppercase tracking-widest sm:text-3xl">
+            For State Representative
+          </p>
+          <div class="mx-auto mt-5 h-px w-4/5 bg-sky"></div>
+          <p class="mt-5 font-display text-xl font-medium uppercase tracking-widest text-sky sm:text-2xl">
+            Sullivan County District 8
+          </p>
+
+          <p class="mx-auto mt-6 max-w-md text-lg italic text-gold-pale">
+            Navy veteran who puts people first — running on the Democratic ticket
+            alongside Hope Damon.
+          </p>
+
+          <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a
+              href={ACTBLUE}
+              target="_blank"
+              rel="noopener"
+              class="w-full rounded bg-gold-bright px-8 py-3 font-display text-lg font-semibold uppercase tracking-wider text-navy-dark shadow-md transition hover:bg-gold-pale sm:w-auto"
+              >Donate on ActBlue</a
+            >
+            <a
+              href={FACEBOOK}
+              target="_blank"
+              rel="noopener"
+              class="w-full rounded border-2 border-sky px-8 py-3 font-display text-lg font-semibold uppercase tracking-wider text-sky transition hover:bg-sky hover:text-navy-dark sm:w-auto"
+              >Follow on Facebook</a
+            >
+          </div>
+        </div>
+
+        <div class="md:col-span-2">
+          <div class="mx-auto max-w-xs md:max-w-sm">
+            <Image
+              src={headshot}
+              alt="Sam Deering smiling outdoors in a plaid shirt"
+              class="rounded-lg border-4 border-gold-bright shadow-2xl"
+              widths={[400, 800]}
+              sizes="(min-width: 768px) 24rem, 20rem"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="bg-white">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-3 md:py-20">
+        <div class="md:col-span-2">
+          <p class="font-display uppercase tracking-widest text-gold">Meet Sam</p>
+          <h2 class="mt-2 font-serif text-4xl font-bold text-navy sm:text-5xl">
+            A Navy veteran who puts people first
+          </h2>
+          <div class="mt-6 space-y-5 text-lg leading-relaxed text-slate-800">
+            <p>
+              Sam Deering is a Navy veteran and potter residing in beautiful Washington,
+              New Hampshire. Always ready to listen to others&rsquo; perspectives and talk in
+              good faith about the many issues we face, he meets people where they are and
+              finds ways to move forward together.
+            </p>
+            <p>
+              An artist, potter, and small business owner, Sam teaches ceramics around the
+              state. A strong advocate for working families, he will always put his
+              community members first in Concord.
+            </p>
+            <p>
+              Sam believes in a vibrant working and middle class with access to affordable
+              housing, quality public schools, resilient farms, and a clean environment
+              that everyone can enjoy. He will fight for everyone — from the young families
+              just starting out, to our farmers, veterans, retirees, and everyone who calls
+              the Granite State home.
+            </p>
+          </div>
+        </div>
+        <figure class="mx-auto max-w-[16rem] md:max-w-xs">
+          <Image
+            src={navy}
+            alt="A young Sam Deering in his U.S. Navy dress uniform"
+            class="rounded-lg border-4 border-navy shadow-xl"
+            widths={[320, 640]}
+            sizes="(min-width: 768px) 20rem, 16rem"
+          />
+          <figcaption class="mt-3 text-center text-sm italic text-slate-600">
+            Sam during his service in the U.S. Navy
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Quote band ===== -->
+    <section class="bg-gold text-white">
+      <div class="mx-auto max-w-4xl px-4 py-14 text-center">
+        <p class="font-serif text-2xl font-medium italic leading-relaxed sm:text-3xl">
+          &ldquo;Join me in the fight to lower property taxes, fund our schools, empower
+          workers, and make housing accessible for all Granite Staters.&rdquo;
+        </p>
+        <p class="mt-4 font-display text-lg uppercase tracking-widest text-gold-pale">
+          &mdash; Sam Deering
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Issues ===== -->
+    <section id="issues" class="bg-cream">
+      <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <div class="text-center">
+          <p class="font-display uppercase tracking-widest text-gold">The Priorities</p>
+          <h2 class="mt-2 font-serif text-4xl font-bold text-navy sm:text-5xl">Key Issues</h2>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            issues.map((issue) => (
+              <div class="rounded-lg border-t-4 border-gold-bright bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+                <span class="text-2xl text-gold-bright" aria-hidden="true">
+                  &#9733;
+                </span>
+                <h3 class="mt-2 font-display text-xl font-semibold uppercase tracking-wide text-navy">
+                  {issue.title}
+                </h3>
+                <p class="mt-2 leading-relaxed text-slate-700">{issue.blurb}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== District ===== -->
+    <section id="district" class="bg-navy text-white">
+      <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <div class="grid items-center gap-10 md:grid-cols-2">
+          <div>
+            <p class="font-display uppercase tracking-widest text-gold-bright">Our District</p>
+            <h2 class="mt-2 font-serif text-4xl font-bold sm:text-5xl">
+              Nine communities. One voice.
+            </h2>
+            <div class="mt-6 space-y-5 text-lg leading-relaxed text-gold-pale">
+              <p>
+                Sullivan County District 8 is one of New Hampshire&rsquo;s most oddly drawn
+                districts — a sprawling map that stretches from the Connecticut River
+                valley across the hills to Sunapee and Washington. What its towns share is
+                what matters: hard-working people who deserve a real voice in Concord.
+              </p>
+              <p>
+                The district elects two representatives. Sam is proud to run on the
+                Democratic ticket alongside
+                <a
+                  href="https://ballotpedia.org/Hope_Damon"
+                  target="_blank"
+                  rel="noopener"
+                  class="font-semibold text-sky underline decoration-sky/50 underline-offset-4 hover:decoration-sky">Hope Damon</a
+                >, fighting for every corner of the district.
+              </p>
+              <p class="text-base">
+                <a
+                  href={BALLOTPEDIA}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-sky underline decoration-sky/50 underline-offset-4 hover:decoration-sky"
+                  >Learn more about District Sullivan 8 on Ballotpedia &rarr;</a
+                >
+              </p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-semibold uppercase tracking-widest text-sky">
+              The towns of Sullivan 8
+            </h3>
+            <ul class="mt-4 flex flex-wrap gap-3">
+              {
+                towns.map((town) => (
+                  <li class="rounded-full border border-sky/40 bg-navy-light/40 px-4 py-2 font-display uppercase tracking-wide">
+                    {town}
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="mt-8 flex gap-4 text-3xl text-gold-bright" aria-hidden="true">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== On the trail (photos) ===== -->
+    <section class="bg-white">
+      <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <div class="text-center">
+          <p class="font-display uppercase tracking-widest text-gold">Out and About</p>
+          <h2 class="mt-2 font-serif text-4xl font-bold text-navy sm:text-5xl">On the Trail</h2>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-3">
+          <figure>
+            <Image
+              src={parade}
+              alt="Sam Deering marching in a small-town parade holding an Elect Sam Deering sign"
+              class="aspect-[3/4] w-full rounded-lg object-cover shadow-md"
+              widths={[480, 800]}
+              sizes="(min-width: 640px) 24rem, 100vw"
+            />
+            <figcaption class="mt-3 text-center text-sm italic text-slate-600">
+              Marching with Democrats in the summer parade
+            </figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={boothGroup}
+              alt="Sam Deering with fellow Democratic candidates at a Claremont Democrats booth"
+              class="aspect-[3/4] w-full rounded-lg object-cover shadow-md"
+              widths={[480, 800]}
+              sizes="(min-width: 640px) 24rem, 100vw"
+            />
+            <figcaption class="mt-3 text-center text-sm italic text-slate-600">
+              With fellow candidates at the Claremont Democrats tent
+            </figcaption>
+          </figure>
+          <figure>
+            <Image
+              src={boothTable}
+              alt="Sam Deering and volunteers meeting voters at a county fair booth"
+              class="aspect-[3/4] w-full rounded-lg object-cover shadow-md"
+              widths={[480, 800]}
+              sizes="(min-width: 640px) 24rem, 100vw"
+            />
+            <figcaption class="mt-3 text-center text-sm italic text-slate-600">
+              Meeting voters across Sullivan County
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Donate / Get involved ===== -->
+    <section id="contact" class="bg-navy-dark text-white">
+      <div class="mx-auto max-w-4xl px-4 py-16 text-center md:py-20">
+        <div class="mb-4 flex justify-center gap-6 text-3xl text-gold-bright" aria-hidden="true">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+        </div>
+        <h2 class="font-serif text-4xl font-bold sm:text-5xl">Join the Fight</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gold-pale">
+          Grassroots campaigns run on neighbors pitching in. Chip in a few dollars,
+          follow along on Facebook, or reach out to volunteer, host a yard sign, or just
+          talk through the issues.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a
+            href={ACTBLUE}
+            target="_blank"
+            rel="noopener"
+            class="w-full rounded bg-gold-bright px-10 py-4 font-display text-xl font-semibold uppercase tracking-wider text-navy-dark shadow-md transition hover:bg-gold-pale sm:w-auto"
+            >Donate on ActBlue</a
+          >
+          <a
+            href={FACEBOOK}
+            target="_blank"
+            rel="noopener"
+            class="w-full rounded border-2 border-sky px-10 py-4 font-display text-xl font-semibold uppercase tracking-wider text-sky transition hover:bg-sky hover:text-navy-dark sm:w-auto"
+            >Follow on Facebook</a
+          >
+        </div>
+        <div class="mt-10 space-y-2 text-lg">
+          <p>
+            <a href={`mailto:${EMAIL}`} class="text-sky hover:underline">{EMAIL}</a>
+          </p>
+          <p>
+            <a href={`tel:+1${PHONE.replaceAll('-', '')}`} class="text-sky hover:underline"
+              >{PHONE}</a
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-navy-light bg-navy-dark text-center text-sm text-sky/80">
+    <div class="mx-auto max-w-4xl space-y-2 px-4 py-8">
+      <p class="font-display uppercase tracking-widest text-white">
+        Sam Deering for State Representative
+      </p>
+      <p>
+        Paid for by Sam Deering for State Representative. Treasurer, Elise Augenstern.
+      </p>
+      <p>
+        <a href={`mailto:${EMAIL}`} class="hover:underline">{EMAIL}</a>
+        &nbsp;&bull;&nbsp;
+        <a href={`tel:+1${PHONE.replaceAll('-', '')}`} class="hover:underline">{PHONE}</a>
+      </p>
+    </div>
+  </footer>
+</Layout>
+
+<style is:global>
+  [x-cloak] {
+    display: none !important;
+  }
+</style>

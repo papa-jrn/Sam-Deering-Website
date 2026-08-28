@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sam-deering-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "C:\\Users\\Joshua Nelson\\OneDrive\\Documents\\BootcampAHAStack\\sam-deering-website",
+      "port": 4321
+    }
+  ]
+}
